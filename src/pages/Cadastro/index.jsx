@@ -16,7 +16,8 @@ import {
   UserPlus,
   ArrowRight,
   ArrowLeft,
-  CheckCircle
+  CheckCircle,
+  CreditCard
 } from "lucide-react";
 
 export default function Cadastro() {
@@ -26,6 +27,7 @@ export default function Cadastro() {
     password: "",
     confirmPassword: "",
     phone: "",
+    cpf: "",
   });
   
   const [loading, setLoading] = useState(false);
@@ -42,7 +44,7 @@ export default function Cadastro() {
   };
 
   const validateStep1 = () => {
-    return formData.fullName.length >= 2 && formData.email && formData.phone;
+    return formData.fullName.length >= 2 && formData.email && formData.phone && formData.cpf.length >= 11;
   };
 
   const validateStep2 = () => {
@@ -100,7 +102,7 @@ export default function Cadastro() {
   };
 
   return (
-    <div className="min-h-screen w-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-100 flex items-center justify-center relative overflow-hidden">
+    <div className="min-h-screen w-screen flex items-center justify-center relative overflow-hidden" style={{background: 'linear-gradient(135deg, #0f1e2a, #1a2f3a)'}}>
       
       {/* Efeitos de fundo Neural */}
       <div className="absolute inset-0 opacity-20">
@@ -116,8 +118,10 @@ export default function Cadastro() {
               repeatType: "reverse",
               repeatDelay: Math.random() * 4
             }}
-            className="absolute w-1 h-1 bg-gradient-to-r from-purple-400 to-blue-600 rounded-full"
+            className="absolute w-2 h-2 bg-gradient-to-r from-orange-200 to-orange-300 rounded-full" 
             style={{
+              backgroundColor: 'rgba(228, 165, 118, 0.6)', 
+              boxShadow: '0 0 8px rgba(228, 165, 118, 0.4)',
               left: `${Math.random() * 100}%`,
               top: `${Math.random() * 100}%`,
             }}
@@ -129,140 +133,66 @@ export default function Cadastro() {
       <div className="absolute inset-0 opacity-10">
         <div className="w-full h-full" style={{
           backgroundImage: `
-            radial-gradient(circle at 1px 1px, rgba(139, 92, 246, 0.3) 1px, transparent 0)
+            radial-gradient(circle at 1px 1px, rgba(105, 142, 162, 0.4) 1px, transparent 0)
           `,
           backgroundSize: '40px 40px'
         }} />
       </div>
 
-      {/* Container Principal */}
-      <div className="relative z-10 w-full max-w-6xl mx-4 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+      {/* Container Principal Centralizado */}
+      <div className="relative z-10 w-full max-w-md mx-4 flex items-center justify-center">
         
-        {/* Lado Esquerdo - Branding Neural */}
+        {/* Formulário de Cadastro Centralizado */}
         <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
-          className="hidden lg:flex flex-col items-center justify-center text-center space-y-8"
-        >
-          
-          {/* Logo Neural */}
-          <motion.div
-            initial={{ scale: 0, rotate: 180 }}
-            animate={{ scale: 1, rotate: 0 }}
-            transition={{ duration: 1, type: "spring", bounce: 0.4 }}
-            className="relative"
-          >
-            <div className="relative w-40 h-40 mx-auto">
-              <div className="absolute inset-0 bg-gradient-to-r from-purple-600 via-blue-600 to-indigo-600 rounded-full animate-pulse shadow-2xl shadow-purple-500/25"></div>
-              <div className="absolute inset-2 bg-gradient-to-r from-slate-800 to-slate-900 rounded-full"></div>
-              <div className="absolute inset-0 flex items-center justify-center">
-                <UserPlus className="w-20 h-20 text-white drop-shadow-lg" />
-              </div>
-              
-              {/* Anéis Orbitais */}
-              <motion.div
-                animate={{ rotate: 360 }}
-                transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-                className="absolute inset-0 border-4 border-purple-400/30 rounded-full"
-              />
-              <motion.div
-                animate={{ rotate: -360 }}
-                transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
-                className="absolute inset-4 border-2 border-blue-400/30 rounded-full"
-              />
-            </div>
-          </motion.div>
-
-          {/* Título Neural */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.5, duration: 0.8 }}
-            className="space-y-4"
-          >
-            <h1 className="text-6xl font-bold heading-ai bg-gradient-to-r from-purple-700 via-blue-700 to-indigo-800 bg-clip-text text-transparent">
-              FaceRec Registry
-            </h1>
-            <div className="flex items-center justify-center gap-2">
-              <div className="h-0.5 w-12 bg-gradient-to-r from-transparent to-purple-500"></div>
-              <div className="w-3 h-3 bg-purple-500 rounded-full animate-pulse"></div>
-              <div className="h-0.5 w-12 bg-gradient-to-l from-transparent to-blue-500"></div>
-            </div>
-            <p className="text-xl text-slate-600 text-ai max-w-lg">
-              Junte-se à Rede Neural de Inteligência Artificial e Reconhecimento Facial Avançado
-            </p>
-          </motion.div>
-
-          {/* Process Steps */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.8, duration: 0.8 }}
-            className="space-y-4 w-full max-w-sm"
-          >
-            <h3 className="text-lg font-semibold text-slate-700 heading-ai mb-4">Processo de Registro FaceRec</h3>
-            
-            {[
-              { step: 1, title: "Dados Pessoais", desc: "Informações básicas", active: step >= 1 },
-              { step: 2, title: "Segurança FaceRec", desc: "Senha e confirmação", active: step >= 2 },
-              { step: 3, title: "Ativação", desc: "Sistema ativo", active: false }
-            ].map((item, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, x: -20 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 1 + index * 0.1, duration: 0.5 }}
-                className={`flex items-center gap-4 p-3 rounded-xl border transition-all duration-300 ${
-                  item.active 
-                    ? "bg-gradient-to-r from-purple-50 to-blue-50 border-purple-300" 
-                    : "bg-white/50 border-slate-200"
-                }`}
-              >
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${
-                  item.active 
-                    ? "bg-gradient-to-r from-purple-500 to-blue-500 text-white" 
-                    : "bg-slate-200 text-slate-500"
-                }`}>
-                  {item.active ? <CheckCircle className="w-4 h-4" /> : item.step}
-                </div>
-                <div>
-                  <h4 className="font-medium text-slate-800 text-ai">{item.title}</h4>
-                  <p className="text-xs text-slate-600 text-ai">{item.desc}</p>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
-        </motion.div>
-
-        {/* Lado Direito - Formulário de Cadastro */}
-        <motion.div
-          initial={{ opacity: 0, x: 50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
           className="w-full max-w-md mx-auto"
         >
-          <div className="backdrop-blur-md bg-white/80 border border-slate-200/60 rounded-3xl p-8 shadow-2xl shadow-slate-900/10">
+          <div className="backdrop-blur-sm rounded-3xl p-8 shadow-2xl" style={{background: 'linear-gradient(135deg, #f4b88a, #f0ad7a)', border: '2px solid #eca470', boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.2)'}}>
             
-            {/* Header do Formulário */}
+            {/* Header do Formulário com Logo */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.6 }}
               className="text-center mb-8"
             >
-              <div className="flex items-center justify-center gap-3 mb-4">
-                <div className="p-2 bg-gradient-to-r from-purple-500 to-blue-600 rounded-xl">
-                  <UserPlus className="w-6 h-6 text-white" />
+              {/* Logo Neural com ícone de usuário */}
+              <motion.div
+                initial={{ scale: 0, rotate: -180 }}
+                animate={{ scale: 1, rotate: 0 }}
+                transition={{ duration: 1, type: "spring", bounce: 0.4 }}
+                className="relative mx-auto mb-6"
+              >
+                <div className="relative w-20 h-20 mx-auto">
+                  <div className="absolute inset-0 rounded-full animate-pulse shadow-2xl" style={{background: 'linear-gradient(45deg, #698ea2, #e4a576)', boxShadow: '0 25px 50px -12px rgba(228, 165, 118, 0.25)'}}></div>
+                  <div className="absolute inset-1 bg-gradient-to-r from-slate-800 to-slate-900 rounded-full"></div>
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <UserPlus className="w-10 h-10 text-white drop-shadow-lg" />
+                  </div>
+                  
+                  {/* Anéis Orbitais */}
+                  <motion.div
+                    animate={{ rotate: 360 }}
+                    transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                    className="absolute inset-0 border-2 rounded-full" style={{borderColor: 'rgba(228, 165, 118, 0.3)'}}
+                  />
+                  <motion.div
+                    animate={{ rotate: -360 }}
+                    transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+                    className="absolute inset-2 border rounded-full" style={{borderColor: 'rgba(105, 142, 162, 0.3)'}}
+                  />
                 </div>
-                <h2 className="text-3xl font-bold text-slate-800 heading-ai">Registro FaceRec</h2>
-              </div>
-              <p className="text-slate-600 text-ai">
-                {step === 1 ? "Crie sua conta no sistema de IA" : "Configure sua segurança FaceRec"}
+              </motion.div>
+              
+              <h2 className="text-2xl font-bold text-slate-800 heading-ai mb-2">FaceRec Registry</h2>
+              <p className="text-slate-600 text-ai text-sm">
+                {step === 1 ? "Crie sua conta no sistema" : "Configure sua segurança"}
               </p>
               <div className="flex items-center gap-2 justify-center mt-3">
-                <div className="w-2 h-2 bg-purple-400 rounded-full animate-pulse"></div>
-                <span className="text-sm mono-ai text-purple-600">ETAPA {step} DE 2</span>
+                <div className="w-2 h-2 rounded-full animate-pulse" style={{backgroundColor: '#e4a576'}}></div>
+                <span className="text-sm mono-ai" style={{color: '#698ea2'}}>ETAPA {step} DE 2</span>
               </div>
             </motion.div>
 
@@ -273,7 +203,8 @@ export default function Cadastro() {
                   initial={{ width: "0%" }}
                   animate={{ width: step === 1 ? "50%" : "100%" }}
                   transition={{ duration: 0.5 }}
-                  className="bg-gradient-to-r from-purple-500 to-blue-500 h-2 rounded-full"
+                  className="h-2 rounded-full"
+                  style={{background: 'linear-gradient(135deg, #e4a576, #d89660)'}}
                 />
               </div>
             </div>
@@ -295,7 +226,7 @@ export default function Cadastro() {
                     <label className="text-sm font-medium text-slate-700 text-ai">Nome Completo</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <User className="h-5 w-5 text-slate-400" />
+                        <User className="h-5 w-5" style={{color: '#e4a576'}} />
                       </div>
                       <input
                         type="text"
@@ -303,8 +234,8 @@ export default function Cadastro() {
                         value={formData.fullName}
                         onChange={handleChange}
                         required
-                        placeholder="Seu nome completo"
-                        className="w-full pl-10 pr-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all duration-200 text-ai bg-white/80"
+                        placeholder=""
+                        className="w-full pl-10 pr-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all duration-200 text-ai bg-white/80"
                       />
                     </div>
                   </div>
@@ -314,7 +245,7 @@ export default function Cadastro() {
                     <label className="text-sm font-medium text-slate-700 text-ai">Email FaceRec</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <Mail className="h-5 w-5 text-slate-400" />
+                        <Mail className="h-5 w-5" style={{color: '#e4a576'}} />
                       </div>
                       <input
                         type="email"
@@ -322,8 +253,8 @@ export default function Cadastro() {
                         value={formData.email}
                         onChange={handleChange}
                         required
-                        placeholder="seu@email.com"
-                        className="w-full pl-10 pr-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all duration-200 text-ai bg-white/80"
+                        placeholder=""
+                        className="w-full pl-10 pr-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all duration-200 text-ai bg-white/80"
                       />
                     </div>
                   </div>
@@ -333,7 +264,7 @@ export default function Cadastro() {
                     <label className="text-sm font-medium text-slate-700 text-ai">Telefone</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <Phone className="h-5 w-5 text-slate-400" />
+                        <Phone className="h-5 w-5" style={{color: '#e4a576'}} />
                       </div>
                       <input
                         type="tel"
@@ -341,8 +272,27 @@ export default function Cadastro() {
                         value={formData.phone}
                         onChange={handleChange}
                         required
-                        placeholder="(11) 99999-9999"
-                        className="w-full pl-10 pr-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all duration-200 text-ai bg-white/80"
+                        placeholder=""
+                        className="w-full pl-10 pr-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all duration-200 text-ai bg-white/80"
+                      />
+                    </div>
+                  </div>
+
+                  {/* CPF */}
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium text-slate-700 text-ai">CPF</label>
+                    <div className="relative">
+                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <CreditCard className="h-5 w-5" style={{color: '#e4a576'}} />
+                      </div>
+                      <input
+                        type="text"
+                        name="cpf"
+                        value={formData.cpf}
+                        onChange={handleChange}
+                        required
+                        placeholder=""
+                        className="w-full pl-10 pr-4 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all duration-200 text-ai bg-white/80"
                       />
                     </div>
                   </div>
@@ -354,7 +304,8 @@ export default function Cadastro() {
                     type="button"
                     onClick={handleNextStep}
                     disabled={!validateStep1()}
-                    className="w-full py-3 px-6 rounded-xl font-semibold transition-all duration-200 text-ai bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:shadow-lg hover:shadow-purple-500/25 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    className="w-full py-3 px-6 rounded-xl font-semibold transition-all duration-200 text-ai text-white disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                    style={{backgroundColor: '#698ea2', opacity: 1, boxShadow: '0 4px 15px rgba(105, 142, 162, 0.3)'}}
                   >
                     <span>Próxima Etapa</span>
                     <ArrowRight className="w-5 h-5" />
@@ -373,10 +324,10 @@ export default function Cadastro() {
                   
                   {/* Senha */}
                   <div className="space-y-2">
-                    <label className="text-sm font-medium text-slate-700 text-ai">Senha FaceRec</label>
+                    <label className="text-sm font-medium text-slate-700 text-ai">Senha de Acesso</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <Lock className="h-5 w-5 text-slate-400" />
+                        <Lock className="h-5 w-5" style={{color: '#e4a576'}} />
                       </div>
                       <input
                         type={showPassword ? "text" : "password"}
@@ -384,8 +335,8 @@ export default function Cadastro() {
                         value={formData.password}
                         onChange={handleChange}
                         required
-                        placeholder="Mínimo 6 caracteres"
-                        className="w-full pl-10 pr-12 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all duration-200 text-ai bg-white/80"
+                        placeholder=""
+                        className="w-full pl-10 pr-12 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all duration-200 text-ai bg-white/80"
                       />
                       <button
                         type="button"
@@ -406,7 +357,7 @@ export default function Cadastro() {
                     <label className="text-sm font-medium text-slate-700 text-ai">Confirmar Senha</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                        <Shield className="h-5 w-5 text-slate-400" />
+                        <Shield className="h-5 w-5" style={{color: '#e4a576'}} />
                       </div>
                       <input
                         type={showConfirmPassword ? "text" : "password"}
@@ -414,8 +365,8 @@ export default function Cadastro() {
                         value={formData.confirmPassword}
                         onChange={handleChange}
                         required
-                        placeholder="Repita sua senha"
-                        className="w-full pl-10 pr-12 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all duration-200 text-ai bg-white/80"
+                        placeholder=""
+                        className="w-full pl-10 pr-12 py-3 border border-slate-300 rounded-xl focus:ring-2 focus:ring-orange-500 focus:border-orange-500 transition-all duration-200 text-ai bg-white/80"
                       />
                       <button
                         type="button"
@@ -469,7 +420,10 @@ export default function Cadastro() {
                       whileTap={{ scale: 0.98 }}
                       type="submit"
                       disabled={loading || !validateStep2()}
-                      className="flex-1 py-3 px-6 rounded-xl font-semibold transition-all duration-200 text-ai bg-gradient-to-r from-purple-600 to-blue-600 text-white hover:shadow-lg hover:shadow-purple-500/25 disabled:opacity-50 disabled:cursor-not-allowed"
+                      className="flex-1 py-3 px-6 rounded-xl font-semibold transition-all duration-200 text-ai text-white hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                      style={{background: 'linear-gradient(135deg, #698ea2, #5a7a8a)', boxShadow: '0 4px 15px rgba(105, 142, 162, 0.3)'}}
+                      onMouseEnter={(e) => e.target.style.boxShadow = '0 6px 20px rgba(105, 142, 162, 0.4)'}
+                      onMouseLeave={(e) => e.target.style.boxShadow = '0 4px 15px rgba(105, 142, 162, 0.3)'}
                     >
                       {loading ? (
                         <div className="flex items-center justify-center gap-2">
@@ -499,7 +453,10 @@ export default function Cadastro() {
                 Já possui acesso FaceRec?{" "}
                 <Link
                   to="/login"
-                  className="font-semibold text-purple-600 hover:text-purple-700 transition-colors"
+                  className="font-semibold transition-colors"
+                  style={{color: '#698ea2'}}
+                  onMouseEnter={(e) => e.target.style.color = '#5a7a8a'}
+                  onMouseLeave={(e) => e.target.style.color = '#698ea2'}
                 >
                   Entrar no Sistema
                 </Link>

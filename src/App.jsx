@@ -8,6 +8,7 @@ import Monitoramento from './pages/Monitoramento';
 import MainLayout from './Layout/MainLayout';
 import TestPage from './pages/TestPage';
 import ConfigFoto from "./pages/Configuracoes/Foto";
+import Homepage from './pages/Homepage';
 
 // ⬇️ ADICIONE
 import Camera from './pages/Camera';
@@ -38,13 +39,14 @@ function AppRoutes() {
   return (
     <Routes>
       {/* Rotas públicas */}
+      <Route path="/" element={<Homepage />} />
       <Route path="/login" element={<Login />} />
       <Route path="/cadastro" element={<Cadastro />} />
       <Route path="/test" element={<TestPage />} />
 
       {/* Rotas privadas (sempre com MainLayout + PrivateRoute) */}
       <Route
-        path="/"
+        path="/home"
         element={
           <MainLayout>
             <PrivateRoute><Home /></PrivateRoute>
