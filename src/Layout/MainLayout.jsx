@@ -1,7 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useUser } from '../contexts/UserContext';
-import { User, LogOut, Shield } from 'lucide-react';
+import { User, LogOut, Shield, Camera } from 'lucide-react';
+import { motion } from 'framer-motion';
+import ModalPrivacidade from '../Components/ModalPrivacidade';
+import ModalSuporte from '../Components/ModalSuporte';
+import ModalTermos from '../Components/ModalTermos';
 
 const API_BASE =
   import.meta.env.VITE_API_BASE ||
@@ -13,6 +17,9 @@ export default function MainLayout({ children }) {
   const navigate = useNavigate();
   const location = useLocation();
   const { usuario, isAdmin } = useUser();
+  const [showPrivacidade, setShowPrivacidade] = useState(false);
+  const [showSuporte, setShowSuporte] = useState(false);
+  const [showTermos, setShowTermos] = useState(false);
 
   // Debug do usuário atual
   console.log("🔍 MainLayout - Usuário atual:", usuario);
@@ -64,19 +71,34 @@ export default function MainLayout({ children }) {
         style={{ background: 'rgba(255, 255, 255, 0.8)' }}
       >
         <nav className="container-pro h-16 flex items-center justify-between">
-          {/* Marca Neural: ícone + texto com gradiente */}
+          {/* Marca com câmera animada */}
           <Link to="/home" className="flex items-center gap-3 no-underline group">
-            <div className="relative">
-              <div className="w-8 h-8 bg-gradient-to-r from-green-500 to-emerald-600 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-xl transition-all duration-200">
-                <div className="w-4 h-4 bg-white rounded-sm"></div>
+            <motion.div
+              initial={{ scale: 0, rotate: -180 }}
+              animate={{ scale: 1, rotate: 0 }}
+              transition={{ duration: 0.8, type: "spring", bounce: 0.3 }}
+              className="relative"
+            >
+              <div className="relative w-10 h-10">
+                <div className="absolute inset-0 rounded-full animate-pulse shadow-lg group-hover:shadow-xl transition-all duration-200" style={{background: 'linear-gradient(45deg, #698ea2, #e4a576)', boxShadow: '0 8px 20px -8px rgba(228, 165, 118, 0.4)'}}></div>
+                <div className="absolute inset-1 bg-gradient-to-r from-slate-700 to-slate-800 rounded-full"></div>
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <Camera className="w-5 h-5 text-white drop-shadow-md" />
+                </div>
+                
+                {/* Anel Orbital */}
+                <motion.div
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+                  className="absolute inset-0 border border-orange-300/40 rounded-full"
+                />
               </div>
-              <div className="absolute -top-1 -right-1 w-3 h-3 bg-blue-500 rounded-full animate-pulse"></div>
-            </div>
+            </motion.div>
             <div>
               <span className="text-xl font-bold heading-ai bg-gradient-to-r from-slate-800 to-slate-600 bg-clip-text text-transparent">
                 FaceRec
               </span>
-              <div className="text-xs text-slate-500 mono-ai -mt-1">AI System</div>
+              <div className="text-xs text-slate-500 mono-ai -mt-1">System</div>
             </div>
           </Link>
 
@@ -148,19 +170,62 @@ export default function MainLayout({ children }) {
 
       <footer className="border-t border-slate-200/60 mt-16 bg-gradient-to-r from-slate-50 to-blue-50">
         <div className="container-pro py-8 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-3">
-            <div className="w-6 h-6 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg"></div>
+          <div className="flex items-center gap-4">
+            {/* Componente de Câmera da página de login */}
+            <motion.div
+              initial={{ scale: 0, rotate: -180 }}
+              animate={{ scale: 1, rotate: 0 }}
+              transition={{ duration: 0.8, type: "spring", bounce: 0.3 }}
+              className="relative"
+            >
+              <div className="relative w-12 h-12">
+                <div className="absolute inset-0 rounded-full animate-pulse shadow-lg" style={{background: 'linear-gradient(45deg, #698ea2, #e4a576)', boxShadow: '0 8px 20px -8px rgba(228, 165, 118, 0.4)'}}></div>
+                <div className="absolute inset-1 bg-gradient-to-r from-slate-700 to-slate-800 rounded-full"></div>
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <Camera className="w-6 h-6 text-white drop-shadow-md" />
+                </div>
+                
+                {/* Anel Orbital */}
+                <motion.div
+                  animate={{ rotate: 360 }}
+                  transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+                  className="absolute inset-0 border border-orange-300/40 rounded-full"
+                />
+              </div>
+            </motion.div>
+            
             <p className="text-sm text-slate-600 text-ai">
-              © {new Date().getFullYear()} FaceRec AI — Sistema Inteligente de Reconhecimento.
+              © {new Date().getFullYear()} FaceRec — Sistema Inteligente de Reconhecimento.
             </p>
           </div>
+          
           <div className="flex gap-6 text-sm">
-            <a href="#" className="text-slate-500 hover:text-blue-600 transition-colors text-ai" rel="noreferrer">Privacidade</a>
-            <a href="#" className="text-slate-500 hover:text-blue-600 transition-colors text-ai" rel="noreferrer">Termos</a>
-            <a href="#" className="text-slate-500 hover:text-blue-600 transition-colors text-ai" rel="noreferrer">Suporte</a>
+            <button 
+              onClick={() => setShowPrivacidade(true)}
+              className="text-slate-500 hover:text-blue-600 transition-colors text-ai hover:underline focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 rounded px-2 py-1" 
+            >
+              Privacidade
+            </button>
+            <button 
+              onClick={() => setShowTermos(true)}
+              className="text-slate-500 hover:text-purple-600 transition-colors text-ai hover:underline focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-opacity-50 rounded px-2 py-1" 
+            >
+              Termos
+            </button>
+            <button 
+              onClick={() => setShowSuporte(true)}
+              className="text-slate-500 hover:text-green-600 transition-colors text-ai hover:underline focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-opacity-50 rounded px-2 py-1" 
+            >
+              Suporte
+            </button>
           </div>
         </div>
       </footer>
+
+      {/* Modais */}
+      <ModalPrivacidade isOpen={showPrivacidade} onClose={() => setShowPrivacidade(false)} />
+      <ModalTermos isOpen={showTermos} onClose={() => setShowTermos(false)} />
+      <ModalSuporte isOpen={showSuporte} onClose={() => setShowSuporte(false)} />
     </div>
   );
 }

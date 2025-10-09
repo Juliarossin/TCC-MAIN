@@ -82,13 +82,35 @@ export default function Configuracoes() {
       } else {
         const error = await response.json().catch(() => ({}));
         console.error("❌ Erro ao buscar dados:", error);
-        if (response.status === 401 || response.status === 403) {
+        
+        // Se for token mock (desenvolvimento), não redireciona para login
+        const isMockToken = token && token.startsWith('mock-token-');
+        
+        if ((response.status === 401 || response.status === 403) && !isMockToken) {
           localStorage.removeItem("token");
           navigate("/login");
+        } else if (isMockToken) {
+          // Para tokens mock, apenas usa o usuário do localStorage
+          console.log("⚠️ Token mock detectado, usando dados do localStorage");
+          const userStorage = localStorage.getItem("usuario");
+          if (userStorage) {
+            try {
+              setUsuario(JSON.parse(userStorage));
+            } catch {}
+          }
         }
       }
     } catch (error) {
       console.error("💥 Erro na requisição:", error);
+      
+      // Se o backend não está disponível e tem dados no localStorage, usa eles
+      const userStorage = localStorage.getItem("usuario");
+      if (userStorage) {
+        try {
+          setUsuario(JSON.parse(userStorage));
+          console.log("⚠️ Usando dados do localStorage devido a erro de conexão");
+        } catch {}
+      }
     } finally {
       setCarregandoPerfil(false);
     }
@@ -99,21 +121,27 @@ export default function Configuracoes() {
     const token = localStorage.getItem("token");
     const userStorage = localStorage.getItem("usuario");
 
-    if (!token && !userStorage) {
+    // Se não tem usuário no storage, redireciona para login
+    if (!userStorage) {
       navigate("/login");
       return;
     }
-    if (token) {
-      buscarDadosUsuario(token);
-      return;
-    }
-    if (userStorage) {
-      try {
-        setUsuario(JSON.parse(userStorage));
-      } catch {
-        navigate("/login");
+
+    // Tem usuário no storage - carrega ele
+    try {
+      const userData = JSON.parse(userStorage);
+      setUsuario(userData);
+      
+      // Se tiver token, tenta buscar dados atualizados do backend
+      if (token) {
+        buscarDadosUsuario(token);
+      } else {
+        // Se não tiver token (login mock), apenas usa o usuário do storage
+        setCarregandoPerfil(false);
       }
-      setCarregandoPerfil(false);
+    } catch (error) {
+      console.error("Erro ao carregar dados do usuário:", error);
+      navigate("/login");
     }
   }, [navigate, setUsuario]);
 
@@ -126,6 +154,26 @@ export default function Configuracoes() {
     setCarregando(true);
     try {
       const token = obterToken();
+      
+      // Se for token mock, apenas salva no localStorage
+      const isMockToken = token && token.startsWith('mock-token-');
+      
+      if (isMockToken) {
+        // Para usuários mock, atualiza apenas o localStorage
+        const dadosAtualizados = {
+          ...safeUsuario,
+          full_name: safeUsuario.full_name,
+          phone: safeUsuario.phone,
+          cpf: safeUsuario.cpf,
+        };
+        setUsuario(dadosAtualizados);
+        localStorage.setItem("usuario", JSON.stringify(dadosAtualizados));
+        setCamposEditaveis({ full_name: false, phone: false, cpf: false });
+        alert("Dados atualizados com sucesso! (Modo desenvolvimento)");
+        setCarregando(false);
+        return;
+      }
+
       if (!token) {
         alert("Token de autenticação não encontrado. Faça login novamente.");
         navigate("/login");
